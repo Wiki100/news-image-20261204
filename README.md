@@ -26,11 +26,12 @@ Every story on the page is verified against a dated source in
 ## How it runs
 
 `main.ts` (Node 22, standard library only) copies `entry.png` to the output
-directory and prints any gate limit the picture is past (file size, pixel
-dimensions, PNG integrity) on stderr:
+directory (creating it when needed), verifies the copy byte for byte, and
+prints any gate limit the picture is past (file size, pixel dimensions, PNG
+integrity) on stderr:
 
 ```sh
-mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
 It runs twice with identical bytes: the program only copies a fixed file.
